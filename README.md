@@ -40,7 +40,7 @@ python3 tests/ui/ui.py "file://$PWD/index.html"   # pruebas de interfaz (Playwri
 | `data/` | Log sintético de ejemplo, rotulado como tal |
 | `tests/engine/` | Pruebas del motor |
 | `tests/ui/` | Pruebas de interfaz con navegador |
-| `docs/` | [LIMITACIONES](docs/LIMITACIONES.md), [FORMATOS](docs/FORMATOS.md), [ADR 0001](docs/adr/0001-alcance-v0.md) |
+| `docs/` | [LIMITACIONES](docs/LIMITACIONES.md), [FORMATOS](docs/FORMATOS.md), [ADR 0001](docs/adr/0001-alcance-v0.md), [ANTECEDENTES-CSI](docs/ANTECEDENTES-CSI.md) |
 
 ## Licencia
 
