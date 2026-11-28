@@ -1,0 +1,33 @@
+=== LOG SINTÉTICO · NO ES UN LOG REAL DEL ZTE H3601P ===
+=== Escrito a mano para probar el analizador. Valores y layout inventados. ===
+
+U-Boot 2016.07-SINTETICO (Jan 01 2024 - 00:00:00 +0000)
+
+CPU:   ZX279128S (sintético)
+DRAM:  256 MiB
+SPI-NAND: Winbond W25N02KV detected, 256 MiB, page 2048, oob 128
+Bad block at 0x0f800000
+ethaddr=88:5D:FB:12:34:56
+serial_number=ZTEEH1SINTETICO0001
+Hit any key to stop autoboot:  0
+Starting kernel ...
+
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 5.4.55 (builder@sintetico) (gcc version 8.4.0) #1 SMP PREEMPT
+[    0.000000] CPU: ARMv7 Processor [413fc090] revision 0 (ARMv7), cr=10c5387d
+[    0.000000] OF: fdt: Machine model: ZTE ZX279128S (sintético)
+[    0.000000] Memory: 239104K/262144K available (6144K kernel code)
+[    0.000000] Kernel command line: console=ttyS0,115200n8 root=/dev/mtdblock5
+[    1.204000] spi-nand spi0.0: Winbond SPI NAND was found.
+[    1.205000] spi-nand spi0.0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+[    1.300000] Creating 7 MTD partitions on "spi0.0":
+[    1.301000] 0x000000000000-0x000000100000 : "uboot"
+[    1.302000] 0x000000100000-0x000000140000 : "uboot-env"
+[    1.303000] 0x000000140000-0x000000240000 : "wifi"
+[    1.304000] 0x000000240000-0x000000340000 : "parameter"
+[    1.305000] 0x000000340000-0x000000a40000 : "kernel0"
+[    1.306000] 0x000000a40000-0x000004a40000 : "rootfs0"
+[    1.307000] 0x000004a40000-0x000010000000 : "userdata"
+[    2.100000] mt7916e 0000:01:00.0: MT7916 sintético, firmware cargado
+[    2.400000] eth0: link up, ip 200.40.30.20
+[    3.000000] UBI error: ubi_io_read: error -74 (ECC error) while reading 4096 bytes from PEB 812:4096
