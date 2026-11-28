@@ -1,1 +1,15 @@
-{"type":"module"}
+{
+  "name": "zte-h3601p-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Instrumento de JUMP LAB para G0–G3 del ZTE ZXHN H3601P: gates, análisis del log de arranque y verificación de backups de la NAND. Solo observa.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/engine/*.test.js",
+    "test:ui": "python3 tests/ui/ui.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}
