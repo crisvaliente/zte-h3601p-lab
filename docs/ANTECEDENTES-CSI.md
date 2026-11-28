@@ -32,7 +32,19 @@ En notas anteriores figuraba que extraer CSI de un MT7916 "sería un aporte orig
 ### Parches de MediaTek
 
 - Los feeds de OpenWrt de MediaTek incluyen un parche "wifi: mt76: mt7915: csi: implement csi support" (2022) y la herramienta `mt76-vendor` con comandos de CSI. https://git01.mediatek.com/plugins/gitiles/openwrt/feeds/mtk-openwrt-feeds/
-- El driver `mt7915` de mt76 maneja varios chips de la misma generación. **A verificar en el código:** que incluya al MT7916 y que el parche de CSI funcione con él.
+- **Verificado (28/11/2026):** el driver `mt7915` de mt76 (github.com/openwrt/mt76) maneja también al MT7916: tiene sus IDs PCI (`0x7906` y `0x790a`) y mapas de registros propios (`mt7916_reg`, `mt7916_offs` en `mt7915/mmio.c`). O sea, el MT7916 tiene driver abierto en OpenWrt.
+- **Sin verificar:** que el parche de CSI funcione con el MT7916. Nadie lo reportó, ni a favor ni en contra.
+
+### El riesgo principal: el firmware del chip
+
+El chip Wi-Fi corre un firmware propio de MediaTek, cerrado. Los parches de mt76 solo le piden los datos de CSI; si el firmware no atiende ese pedido, no hay CSI.
+
+- En el hilo de MtkCSIdump, un usuario lo reprodujo en un MT7986 (BananaPi-RP3), pero tuvo que parchear el firmware: el comando de CSI no estaba habilitado, aunque el código existía.
+- Otro usuario, en un GL-MT6000, obtuvo CSI solo de 20 MHz con un cliente de 80 MHz, sin respuesta en el hilo.
+- Del MT7915 y el MT7916 no hay reportes.
+- Las instrucciones de MtkCSIdump para el OpenWrt One piden copiar archivos de firmware específicos del MT7981 (`rom_patch`, `wa`, `wm`, `wo`) que publican en sus releases.
+
+**Conclusión:** el primer experimento de G6 no es "sacar CSI", sino una pregunta más chica: ¿el firmware del MT7916 responde al comando de CSI? Si responde, el camino está abierto. Si no, hace falta otro firmware o parchearlo, y eso es otro proyecto.
 
 ## Qué queda como posible aporte
 
@@ -45,6 +57,7 @@ Si G1 muestra que el equipo tiene MT7915, el aporte 1 se debilita, porque ese ca
 ## Pendientes antes de G6
 
 - [ ] Confirmar el chip Wi-Fi en G1.
-- [ ] Leer el código de mt76 y de MtkCSIdump: qué chips contempla y qué haría falta para el MT7916.
+- [x] Confirmar que mt76 maneja al MT7916 (sí, driver `mt7915`).
+- [ ] Ver si el firmware oficial del MT7916 (linux-firmware) atiende el comando de CSI.
 - [ ] Leer el paper de ZTECSITool completo: formato del reporte y configuración.
 - [ ] Repetir esta búsqueda antes de empezar G6: el tema se mueve rápido.
