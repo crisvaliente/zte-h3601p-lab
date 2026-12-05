@@ -42,6 +42,8 @@ Las particiones que cubren toda la flash (`ALL`, `whole flash`) no cuentan como 
 
 ## Dumps
 
+**Formato implementado, no geometría validada del equipo:** los tamaños y OOB siguientes derivan del perfil histórico Winbond, contradicho por la inscripción Spansion. No interpretarlos como especificaciones de la NAND observada. Ver [LIMITACIONES](LIMITACIONES.md).
+
 Archivos binarios de la flash completa o de una parte. Se reconocen por el tamaño:
 
 | Tamaño | Lectura |
@@ -53,6 +55,10 @@ Archivos binarios de la flash completa o de una parte. Se reconocen por el tama�
 | Cualquier otro | Desconocido: puede estar cortado |
 
 Los offsets de la tabla de particiones son siempre offsets de **datos**. Con OOB, la herramienta los traduce salteando el área spare de cada página.
+
+## Capturas dinámicas
+
+HTTP y Syslog se registran en [experimentos](experiments/README.md), con su [procedencia](evidence/README.md). No son logs UART y no constituyen entradas validadas para cerrar gates mediante el analizador de arranque. No se añadió soporte de formatos ni se modificó el motor.
 
 ## Reporte
 

@@ -4,7 +4,13 @@ Instrumento de JUMP LAB para los primeros gates del desarme de un ZTE ZXHN H3601
 
 **Solo observa y verifica.** No escribe en la flash, no flashea y no da instrucciones para hacerlo. Todo corre en el navegador: los logs y los dumps no salen de tu computadora.
 
-> El perfil del hardware que usa la herramienta **no está verificado**. La fuente original (el repo comunitario `wmemcmp/h3601p`) aparece vacía, y otra fuente describe un "H3601" con otro SoC y otro chip Wi-Fi. Ver [docs/LIMITACIONES.md](docs/LIMITACIONES.md).
+> **La flash observada contradice el perfil implementado:** se documentó una Spansion S34ML01G200TF100, no la Winbond del motor. No aplicar su geometría a dumps reales. SoC, RAM, UART y geometría siguen pendientes. Ver [LIMITACIONES](docs/LIMITACIONES.md).
+
+## Investigar con trazabilidad
+
+Empezar por el [estado actual](docs/ESTADO-ACTUAL.md), seguir la [bitácora histórica](docs/BITACORA-2026-12-03-05.md) y consultar los [experimentos EXP-01–03](docs/experiments/README.md). El registro de [hipótesis](docs/HIPOTESIS.md) separa interpretaciones de hechos; la [política de evidencia](docs/evidence/README.md) mantiene privados los originales.
+
+La caracterización dinámica no invasiva complementa UART/NAND: HTTP y Syslog no sustituyen G0–G3 ni demuestran CSI. Activar Debug o configurar Syslog es una intervención, no observación puramente pasiva. La reorganización documental no cambia el motor, no declara PASS y no autoriza nuevos ensayos. Ver [ADR 0002](docs/adr/0002-caracterizacion-dinamica.md).
 
 ## Qué hace
 
@@ -40,7 +46,10 @@ python3 tests/ui/ui.py "file://$PWD/index.html"   # pruebas de interfaz (Playwri
 | `data/` | Log sintético de ejemplo, rotulado como tal |
 | `tests/engine/` | Pruebas del motor |
 | `tests/ui/` | Pruebas de interfaz con navegador |
-| `docs/` | [LIMITACIONES](docs/LIMITACIONES.md), [FORMATOS](docs/FORMATOS.md), [ADR 0001](docs/adr/0001-alcance-v0.md), [ANTECEDENTES-CSI](docs/ANTECEDENTES-CSI.md) |
+| `docs/` | [Estado actual](docs/ESTADO-ACTUAL.md), [bitácora](docs/BITACORA-2026-12-03-05.md), [limitaciones](docs/LIMITACIONES.md), [formatos](docs/FORMATOS.md), [hipótesis](docs/HIPOTESIS.md), [antecedentes CSI](docs/ANTECEDENTES-CSI.md) |
+| `docs/experiments/` | Índice, plantilla y reconstrucción de EXP-01–03 |
+| `docs/evidence/` | Política e inventario de procedencia; sin capturas crudas |
+| `docs/adr/` | Decisiones históricas y trayectoria dinámica complementaria |
 
 ## Licencia
 
