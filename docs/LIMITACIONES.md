@@ -2,11 +2,11 @@
 
 ## Sobre el hardware
 
-- **Ningún dato del equipo está verificado.** El perfil "esperado" (SoC ZX279128S, 2 × Cortex-A9, 256 MiB de RAM, SPI-NAND Winbond W25N02KV de 256 MiB, Wi-Fi MediaTek MT7916, consola a 115200 8N1) sale de notas de sesiones anteriores atribuidas a `wmemcmp/h3601p`. Al 28/11/2026 ese repositorio aparece vacío y no se pudo volver a comprobar.
+- **Actualización del 05/12/2026:** una inspección física posterior identificó inscripciones **MT7976DN**, **MT7916AN** y **Spansion S34ML01G200TF100**. Esas lecturas visuales son observaciones, pero no validan la identificación del SoC, RAM, UART, la interfaz ni geometría NAND. Ver [BITACORA-2026-12-03-05.md](BITACORA-2026-12-03-05.md).\n- **El perfil esperado del software es histórico y ya tiene una contradicción física en la flash.** No interpretar dumps reales empleando los supuestos Winbond sin corregir y probar el motor.\n- **Antes de la inspección de diciembre, ningún dato del equipo estaba verificado.** El perfil "esperado" (SoC ZX279128S, 2 × Cortex-A9, 256 MiB de RAM, SPI-NAND Winbond W25N02KV de 256 MiB, Wi-Fi MediaTek MT7916, consola a 115200 8N1) sale de notas de sesiones anteriores atribuidas a `wmemcmp/h3601p`. Al 28/11/2026 ese repositorio aparece vacío y no se pudo volver a comprobar.
 - **Hay una fuente en contra.** Un hilo del foro de OpenWrt lista ZX279128R y MT7915DA + MT7975D para un "H3601". Puede ser otro modelo, otra revisión o un error. La herramienta muestra esas alternativas como "parecido", nunca como "coincide".
-- **Si el chip Wi-Fi resulta ser MT7915, cambia el plan de G6** (CSI en MT7916). Lo decide G1.
+- **G1 parcial:** se leyó **MT7916AN** en la placa; falta validar conexiones, firmware y funcionamiento. El plan de CSI continúa condicionado al firmware.
 - **CSI en MT7916 ya tiene antecedentes** (ZTECSITool, con firmware cerrado de ZTE). Ver [ANTECEDENTES-CSI.md](ANTECEDENTES-CSI.md) para lo que existe y lo que queda abierto.
-- **La geometría de la flash** (páginas de 2048 + 128 bytes, 64 páginas por bloque, 2048 bloques) es la que Winbond publica para la W25N02KV. Falta confirmarla con la placa y con el log.
+- **La geometría de flash implementada** (páginas de 2048 + 128 bytes, 64 páginas por bloque, 2048 bloques) se obtuvo de la hipótesis Winbond W25N02KV. **No es aplicable por defecto** al chip Spansion observado: debe sustituirse únicamente tras verificar datasheet, método de lectura y pruebas.
 - **El log de ejemplo es sintético.** Lo escribí a mano con valores y un layout de particiones inventados. No sale de ningún equipo real.
 
 ## Sobre el análisis del log
