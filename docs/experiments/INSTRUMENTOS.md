@@ -2,6 +2,10 @@
 
 Herramientas Linux/Python 3 estándar, independientes de la aplicación y de sus gates. La adquisición escucha tráfico: no autentica, no configura el ZTE, no cambia rutas y no escribe firmware. Activar Debug/Syslog o actuar sobre un cliente es otra intervención, que debe registrarse explícitamente.
 
+## Requisitos y limitaciones de esta versión
+
+Usar **Python 3.11 o posterior** para el colector (usa `hashlib.file_digest`); este entorno se comprobó con Python 3.14. La versión mínima todavía no se rechaza explícitamente antes de capturar: no usar Python 3.10. La cancelación con Ctrl-C tampoco finaliza todos los metadatos de una captura parcial; en estas pruebas dejar terminar el timeout. Son limitaciones informativas pendientes, no validaciones realizadas sobre otros intérpretes o cancelaciones reales.
+
 ## Preflight de red
 
 ```bash
@@ -41,6 +45,8 @@ La sesión contiene PCAP, stderr privado de tcpdump y manifiesto `zte-lab-captur
 Una sesión fallida se conserva como fallida, no se presenta como captura completa. Cero paquetes puede significar silencio, Syslog deshabilitado, destino distinto u otra condición; no demuestra falta de capacidad. Cero descartes del kernel no garantiza entrega UDP de extremo a extremo.
 
 ## EXP-05: correlación con cliente
+
+Ver [análisis offline, marcadores y secuencia](ANALISIS.md). El analizador no requiere privilegios.
 
 Usar una sesión distinta y registrar marcas temporales: línea base, desconexión voluntaria, reconexión y recuperación. Pedir intervención humana sobre el cliente experimental cuando el colector esté preparado. No desconectar el Wi-Fi habitual de Ubuntu ni provocar desautenticaciones forzadas.
 
