@@ -19,6 +19,10 @@ La caracterización dinámica no invasiva complementa UART/NAND: HTTP y Syslog n
 - **Dumps de la NAND**: SHA-256 de uno o dos dumps de hasta cientos de MB, por bloques y en un Web Worker. Detecta si el dump trae área OOB/spare. Si los dumps difieren, lista los bloques y separa los posibles bitflips de las diferencias reales. Calcula hashes por partición y da alerta grave si la partición de calibración Wi-Fi está vacía o difiere entre lecturas.
 - **Límites**: qué es real, qué es supuesto y qué no hace.
 
+## Instrumentos de adquisición
+
+Los instrumentos Python para EXP-04/05 son independientes del motor del navegador. Ver [preflight, captura privada y límites de privilegios](docs/experiments/INSTRUMENTOS.md). No modifican firmware ni cierran gates. Pruebas locales: `python3 -m unittest discover -s tests/python -v`.
+
 ## Usar
 
 Abrir `index.html` con doble clic. Es un único archivo con todo incluido y funciona sin red.
