@@ -2,12 +2,23 @@
 
 ## Sobre el hardware
 
-- **Actualización del 05/12/2026:** una inspección física posterior identificó inscripciones **MT7976DN**, **MT7916AN** y **Spansion S34ML01G200TF100**. Esas lecturas visuales son observaciones, pero no validan la identificación del SoC, RAM, UART, la interfaz ni geometría NAND. Ver [BITACORA-2026-12-03-05.md](BITACORA-2026-12-03-05.md).\n- **El perfil esperado del software es histórico y ya tiene una contradicción física en la flash.** No interpretar dumps reales empleando los supuestos Winbond sin corregir y probar el motor.\n- **Antes de la inspección de diciembre, ningún dato del equipo estaba verificado.** El perfil "esperado" (SoC ZX279128S, 2 × Cortex-A9, 256 MiB de RAM, SPI-NAND Winbond W25N02KV de 256 MiB, Wi-Fi MediaTek MT7916, consola a 115200 8N1) sale de notas de sesiones anteriores atribuidas a `wmemcmp/h3601p`. Al 28/11/2026 ese repositorio aparece vacío y no se pudo volver a comprobar.
+- **Actualización del 05/12/2026:** una inspección física posterior identificó inscripciones **MT7976DN**, **MT7916AN** y **Spansion S34ML01G200TF100**. Esas lecturas visuales son observaciones, pero no validan la identificación del SoC, RAM, UART, la interfaz ni geometría NAND. Ver [BITACORA-2026-12-03-05.md](BITACORA-2026-12-03-05.md).
+- **El perfil esperado del software es histórico y ya tiene una contradicción física en la flash.** No interpretar dumps reales empleando los supuestos Winbond sin corregir y probar el motor.
+- **Antes de la inspección de diciembre, ningún dato del equipo estaba verificado.** El perfil "esperado" (SoC ZX279128S, 2 × Cortex-A9, 256 MiB de RAM, SPI-NAND Winbond W25N02KV de 256 MiB, Wi-Fi MediaTek MT7916, consola a 115200 8N1) sale de notas de sesiones anteriores atribuidas a `wmemcmp/h3601p`. Al 28/11/2026 ese repositorio aparece vacío y no se pudo volver a comprobar.
 - **Hay una fuente en contra.** Un hilo del foro de OpenWrt lista ZX279128R y MT7915DA + MT7975D para un "H3601". Puede ser otro modelo, otra revisión o un error. La herramienta muestra esas alternativas como "parecido", nunca como "coincide".
 - **G1 parcial:** se leyó **MT7916AN** en la placa; falta validar conexiones, firmware y funcionamiento. El plan de CSI continúa condicionado al firmware.
 - **CSI en MT7916 ya tiene antecedentes** (ZTECSITool, con firmware cerrado de ZTE). Ver [ANTECEDENTES-CSI.md](ANTECEDENTES-CSI.md) para lo que existe y lo que queda abierto.
 - **La geometría de flash implementada** (páginas de 2048 + 128 bytes, 64 páginas por bloque, 2048 bloques) se obtuvo de la hipótesis Winbond W25N02KV. **No es aplicable por defecto** al chip Spansion observado: debe sustituirse únicamente tras verificar datasheet, método de lectura y pruebas.
 - **El log de ejemplo es sintético.** Lo escribí a mano con valores y un layout de particiones inventados. No sale de ningún equipo real.
+
+## Sobre la caracterización dinámica
+
+- El acceso HTTP autenticado está reportado; sus privilegios no están determinados. HTTP 200 no prueba autenticación ni acceso administrativo.
+- EXP-02 y EXP-03 tienen contadores finales de procedencia externa (originales en poder de ChatGPT, según Cristian): cero descartes del kernel en ambos. No se verificaron localmente; el archivo local de EXP-03 no contiene ese contador.
+- No se encontraron términos RSSI, SNR o CSI en la captura local de EXP-03. No demuestra ausencia de capacidad ni disponibilidad por otra vía.
+- La periodicidad de Timer/Work no demuestra escaneo RF. `AssocRate=433000` conserva unidad pendiente.
+- Los registros históricos todavía carecen de metadatos para reproducción completa. Debug y configuración Syslog son intervenciones no invasivas y pueden persistir configuración; no se asume ausencia de efectos.
+- Ver [experimentos](experiments/README.md), [hipótesis](HIPOTESIS.md) y [política de evidencia](evidence/README.md). No se modifican ni cierran gates.
 
 ## Sobre el análisis del log
 
