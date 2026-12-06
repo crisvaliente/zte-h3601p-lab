@@ -37,6 +37,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Pruebas de Python
+        run: python3 -m unittest discover -s tests/python -v
+
       - name: Instalar Playwright y Chromium
         run: |
           pip install playwright==1.63.0
