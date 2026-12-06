@@ -14,7 +14,7 @@
 
 ## Custodia y trazabilidad
 
-El responsable conserva los originales fuera del árbol Git, con acceso restringido. No crear aquí enlaces simbólicos hacia ellos. Para cada adquisición futura registrar privadamente: ID, responsable/custodio, fecha y zona horaria, herramienta/versión, comando o procedimiento, bytes y SHA-256, configuración y restricciones de acceso.
+El responsable conserva los originales fuera del contenido versionado, con acceso restringido. Para los instrumentos EXP-04/05, `capturas/` es una cuarentena local ignorada por Git, con directorios 0700 y archivos 0600; no equivale a backup externo ni a cifrado. La custodia duradera requiere una copia externa autorizada. No crear aquí enlaces simbólicos hacia originales. Ver [instrumentos](../experiments/INSTRUMENTOS.md). Para cada adquisición futura registrar privadamente: ID, responsable/custodio, fecha y zona horaria, herramienta/versión, comando o procedimiento, bytes y SHA-256, configuración y restricciones de acceso.
 
 Los hashes **no fueron calculados en esta reorganización**. Registrar un hash permite comprobar integridad, no demostrar la veracidad o completitud de una captura. No asignar el mismo hash a versiones externas/locales sin compararlas.
 
