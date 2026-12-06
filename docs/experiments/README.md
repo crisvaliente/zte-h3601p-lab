@@ -1,16 +1,19 @@
 # Experimentos de caracterización dinámica
 
-Estos registros reconstruyen trabajo realizado entre el 3 y el 5 de diciembre de 2026. **No son protocolos completamente reproducibles todavía:** las fechas/horas exactas por experimento, versiones de herramientas, comandos completos y configuración anterior/restaurada no fueron aportados. No completar esos campos por suposición.
+**Primera etapa de instrumentación y caracterización observacional cerrada:** ver [resultados EXP-04/05](EXP-04-05-resultados.md) y [checkpoint del 6 de diciembre](../../odd/checkpoints/exp04-exp05-2026-12-06.md). El checkpoint registra entrega y verificaciones; no implica factibilidad CSI ni cierre de G0–G3.
+
+Los registros EXP-01–03 reconstruyen trabajo entre el 3 y el 5 de diciembre de 2026. **No son protocolos completamente reproducibles todavía:** faltan metadatos históricos. No completarlos por suposición. EXP-04/05 tiene condiciones, tiempos relativos y límites propios en el informe consolidado.
 
 | Registro | Pregunta | Tipo |
 |---|---|---|
 | [EXP-01](EXP-01-registro-local.md) | ¿Qué eventos expone el registro local en Debug? | Intervención no invasiva y observación |
 | [EXP-02](EXP-02-transporte-syslog.md) | ¿Llega Syslog remoto por UDP 514? | Configuración de transporte y captura |
 | [EXP-03](EXP-03-contenido-syslog.md) | ¿Qué comportamiento aparece en los mensajes? | Observación de tráfico bajo configuración previa |
+| [EXP-04/05](EXP-04-05-resultados.md) | ¿Funcionan adquisición y correlación temporal acotadas? | Línea base y desconexión/reconexión voluntaria; sin inferencia RF |
 
 ## Reproducir sin sobrerinterpretar
 
-Antes de cualquier ensayo, obtener autorización y completar la [plantilla](TEMPLATE.md). El procedimiento histórico incompleto no es una orden para repetirlo. Esta fase documental no incluye interacción con el dispositivo.
+Antes de cualquier ensayo, obtener autorización y completar la [plantilla](TEMPLATE.md). El procedimiento histórico incompleto no es una orden para repetirlo. Esta consolidación documental no incluye interacción con el dispositivo; no iniciar capturas automáticamente al reanudar.
 
 - Registrar estados inicial/final y cualquier cambio en GUI, clientes o conectividad.
 - Identificar reloj de captura y reloj del equipo; no asumir sincronización ni fechas correctas.

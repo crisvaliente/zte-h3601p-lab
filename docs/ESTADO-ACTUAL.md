@@ -1,6 +1,6 @@
 # Estado del laboratorio ZTE
 
-Corte documental: 5 de diciembre de 2026. Este laboratorio de JUMP LAB busca conocimiento técnico acumulativo, reproducible y útil para la autonomía tecnológica y científica; obtener acceso al equipo no es un fin suficiente.
+Corte documental: 6 de diciembre de 2026. Primera etapa de instrumentación y caracterización observacional cerrada; entrega y verificaciones registradas en el checkpoint. No demuestra factibilidad CSI. Este laboratorio de JUMP LAB busca conocimiento técnico acumulativo, reproducible y útil para la autonomía tecnológica y científica; obtener acceso al equipo no es un fin suficiente.
 
 ## Leer primero
 
@@ -37,12 +37,13 @@ El perfil Winbond W25N02KV y su geometría son supuestos históricos del softwar
 | [EXP-01](experiments/EXP-01-registro-local.md) | Debug, DHCP y asociación/desconexión WLAN; `wlan5g0`, `AssocRate=433000` | Unidad de tasa no verificada; no convertir a Mbps |
 | [EXP-02](experiments/EXP-02-transporte-syslog.md) | Syslog remoto UDP 514; 221 paquetes totales multiprotocolo | Captura no disponible localmente; no son 221 paquetes Syslog |
 | [EXP-03](experiments/EXP-03-contenido-syslog.md) | 91 registros UDP 514; rutina periódica de unos 10,02 s | No demuestra escaneo RF; no se encontraron términos RSSI/SNR/CSI en el archivo local |
+| [EXP-04/05](experiments/EXP-04-05-resultados.md) | Adquisición/análisis físicos: 269/370 paquetes, Timer/Work cerca de 10,020 s; marcadores de confirmación humana | Comparación observacional, no causal ni RF; 373 recibidos por filtro no equivalen a 370 capturados en EXP-05 |
 
 Cristian informa que ChatGPT conserva las capturas originales de EXP-02 y EXP-03 con sus contadores finales: **cero paquetes descartados por el kernel en ambos**. Esa evidencia tiene procedencia externa; no fue verificada localmente. Cero descartes del kernel tampoco demuestra entrega íntegra de todos los datagramas UDP emitidos.
 
 ## Gates y trayectorias
 
-Los criterios G0–G3 de `src/engine/gates.js` y el [ADR 0001](adr/0001-alcance-v0.md) se preservan. **No se declara ningún PASS físico nuevo.**
+Los criterios G0–G3 de `src/engine/gates.js` y el [ADR 0001](adr/0001-alcance-v0.md) se preservan. **G0–G3 siguen abiertos: no se declara PASS físico de gates.** La validación física EXP-04/05 sólo corresponde a adquisición, análisis y comparación observacional.
 
 | Gate | Evidencia todavía necesaria |
 |---|---|
@@ -55,4 +56,6 @@ La trayectoria dinámica no invasiva complementa UART/NAND; no cierra sus gates 
 
 ## Próximo paso
 
-Completar metadatos y procedimientos faltantes de EXP-01–03 con sus responsables, manteniendo privados los originales. No repetir experimentos ni conectarse al equipo como parte de esta reorganización documental.
+Revisar el [informe EXP-04/05](experiments/EXP-04-05-resultados.md) y el [checkpoint de cierre](../odd/checkpoints/exp04-exp05-2026-12-06.md) y los checks del PR #3, que debe conservarse sin merge. Build/UI locales fallaron por dependencias ausentes, no por captura; detalle en el checkpoint. No iniciar nuevas capturas automáticamente.
+
+Completar metadatos históricos faltantes de EXP-01–03 sigue pendiente, sin modificar originales ni reinterpretar sus gates. La siguiente etapa requiere una pregunta y autorización nuevas.
