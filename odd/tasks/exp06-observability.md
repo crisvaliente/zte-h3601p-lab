@@ -1,6 +1,6 @@
 # EXP-06: observability of the existing firmware
 Objective: add Python CI to PR #3, conditionally merge it, document the MediaTek CSI source, and inventory the existing GUI without changing device state.
-Branch: feat/exp04-exp05-instruments for CI/merge; a new feature branch after merge for EXP-06. Delivery: existing single PR #3 for CI; later documentation local unless publication requested. Forecast: ~200 authored lines; checks: Python unittest, npm test, CI and document readback.
+Branch: feat/exp06-observability from merged main ce14a62 (CI unit on feat/exp04-exp05-instruments). Delivery: existing single PR #3 merged for CI; EXP-06 documentation local unless publication requested. Forecast: ~200 authored lines; checks: Python unittest, npm test, CI and document readback.
 
 ## Specs
 S1. «Verificá el HEAD y la CI del PR #3, incorporá la suite Python a CI y, si todo pasa sin bloqueantes, ejecutá el merge.»
@@ -13,9 +13,9 @@ S7. «El objetivo de esta etapa es comprender qué información podemos extraer 
 S8. «Avancemos sin sobreingeniería.»
 
 ## Tasks
-T1 | S1,S6,S8 | bounded worker + parent verification | in_progress | add existing Python suite to CI using setup-python already present; Risk: item 5 (CI environment); commit pending.
-T2 | S1 | parent | pending | push authorized PR update, wait exact HEAD CI, recheck blockers, merge only on success; commit/merge pending.
-T3 | S2,S5,S7 | bounded worker | pending | primary-source CSI note with immutable MediaTek links and explicit local compatibility unknown; commit pending.
+T1 | S1,S6,S8 | bounded worker + parent verification | done | commit cac2f4d2f38be9eb091bd78dc3e90dc5ceb9330f; parent/worker/independent Python32/32+JS37/37 PASS; native approved/acknowledged review-3a3efb3fc15e4eaf, authority burned. Risk: item 5 (CI environment).
+T2 | S1 | parent | done | CI47676868726SUCCESS including Python3.13, motor/build/UI; fresh HEAD cac2f4d MERGEABLE/CLEAN, no reviews/comments/blockers; PR3 MERGED ce14a6220c428a969f1351d87cbddc5c5f8ce7ab.
+T3 | S2,S5,S7 | parent fallback | in_progress | CSI note written locally; structural checks and commit pending. Worker blocked before reads/writes by skill policy; parent owns small understood fallback.
 T4 | S3,S4,S5,S6,S7,S8 | bounded worker + parent | pending | minimal EXP-06 protocol/result template, no invented observations; commit pending.
 T5 | S3,S4,S5,S6,S7 | parent + human | pending | guided GUI inventory, record only sanitized observations; requires human interaction, no device automation; commit pending.
 
@@ -36,4 +36,6 @@ El objetivo de esta etapa es comprender qué información podemos extraer del ZT
 Avancemos sin sobreingeniería.
 
 L2 — Initial readback: PR #3 OPEN/MERGEABLE/CLEAN at 3ccfaf5d8d3d02b4ca703bee1f350b2b2eabb882, CI47620750256SUCCESS. Working tree clean before this tracker. Existing workflow already installs Python3.13 for UI but omits unittest suite. RDD on. CI edit needs independent verification and due native review; consent remains separate. No meaningful RED code test for a declarative CI wiring change: verify exact invocation/order and run actual suites, then hosted CI. No package/dependency/action version change planned. Prior read-only research is complete and reusable. No new capture, device access or gate PASS authorized by implementation steps.
-L3 — Worker added only three workflow lines; worker Python32/32 and JS37/37 PASS. Parent spot check Python32/32(16.013s), JS37/37 and diff --check PASS. Hosted3.13 remains pending. Independent verifier launched. Preliminary assess could not assess ambient untracked tracker; normalize with explicit staging and committed-range selector. Premature inspect of old candidate stopped with acknowledged_predecessor_passive_delta; no authority created or recovery attempted. Worker admission initially rejected missing standalone Allowed edit surfaces heading; fixed only heading and admitted, no writer executed twice.
+L3 — Worker added only three workflow lines; worker Python32/32 and JS37/37 PASS. Parent spot check Python32/32(16.013s), JS37/37 and diff --check PASS. Hosted3.13 was pending at that point. Independent verifier launched. Preliminary assess could not assess ambient untracked tracker; normalized with explicit staging and committed-range selector. Premature inspect of old candidate stopped with acknowledged_predecessor_passive_delta; no authority created or recovery attempted. Worker admission initially rejected missing standalone Allowed edit surfaces heading; fixed only heading and admitted, no writer executed twice.
+L4 — Independent verifier Python32/32(16.075s), JS37/37 PASS in isolated TMPDIR. Its status-drift blocker is attributed to parent's concurrent tracker edit, not candidate changes; no rerun needed. CI work-unit review from3ccfaf5 approved/acknowledged, review-3a3efb3fc15e4eaf; authority burned. Forecast pi_host_relay/1model_run/review-reliability; no findings. Pushcac2f4d succeeded, CI47676868726SUCCESS including Python3.13/build/UI. Fresh PR HEAD remainedcac2f4d, CLEAN/MERGEABLE, no comments/reviews; exact-head merge succeeded. PR3 MERGED at2026-12-06T17:06:52Z, ce14a6220c428a969f1351d87cbddc5c5f8ce7ab. Existing Node20actions annotation nonblocking; no action versions changed. New branch feat/exp06-observability from origin/main, no additional publication requested.
+L5 — Documentation worker blocked before repository reads/writes by its external-skill policy, no retry or bypass. Parent had already read that skill successfully and completed small understood note inline. Immutable MediaTek source already inspected by parent; no device access. Human step1 requested GUI menu/page inventory with redaction, no response yet.
