@@ -1,6 +1,6 @@
 # EXP-06: inventario de observabilidad del firmware actual
 
-**Estado: inventario manual reportado por el operador; prueba automatizada puntual pendiente.** La GUI expone XML con canales y contadores crecientes de paquetes/bytes. No se registraron intervalos exactos ni se verificó aquí una respuesta cruda. Sin cambios de firmware, configuración ni credenciales. G0–G3 permanecen abiertos.
+**Estado: adquisición puntual real PASS en Brave, reportada por el operador; tarea cerrada.** Se obtuvo una muestra temporizada de AP5/RD2/canal 52 y sus cuatro contadores. No hay todavía una serie temporal ni tasas medidas. Sin cambios de firmware, configuración ni credenciales. G0–G3 permanecen abiertos.
 
 ## Pregunta y alcance
 
@@ -63,18 +63,18 @@ RSSI, SNR, MCS y CSI no se encontraron en las respuestas examinadas, según el o
 
 - **Observado y reportado por el operador:** versiones, modo, XML/objetos, canales y lecturas anteriores. No sustituye una respuesta original examinada independientemente.
 - **Verificado localmente:** diferencias aritméticas de las lecturas suministradas, no el origen HTTP ni la semántica de campos.
-- **Hipótesis:** los contadores podrían permitir medir actividad por AP si se confirman alcance, unidades, continuidad y tiempos; la sesión del navegador podría reutilizarse para una consulta idéntica.
+- **Hipótesis:** los contadores podrían permitir medir actividad por AP si se confirman alcance, unidades, continuidad y tiempos. La reutilización puntual de sesión ya fue ejecutada con PASS reportado; su repetibilidad en una serie todavía no está demostrada.
 - **Documentado por el fabricante:** la ruta CSI del código MediaTek sigue siendo evidencia externa separada; no se encontró una API CSI ANTEL ni se demostró compatibilidad.
 
 Un nombre de campo sin valor útil no prueba disponibilidad de la medición. No convertir AssocRate ni deducir MCS a partir de una tasa sin documentación suficiente. RSSI del cliente sobre el AP y RSSI medido por el AP sobre el cliente son observaciones diferentes.
 
-## Prueba mínima HTTP preparada (todavía no ejecutada)
+## Prueba mínima HTTP ejecutada
 
 Mapeo confirmado por el operador: `OBJ_WLANCONFIGDRV_ID` contiene instancias de pares consecutivos `ParaName`/`ParaValue`; seleccionar exactamente `_InstID=DEV.WIFI.AP5` y comprobar `WLANViewName=DEV.WIFI.RD2`. Extraer únicamente `ChannelInUsed`, `TotalPacketsReceived`, `TotalPacketsSent`, `TotalBytesReceived` y `TotalBytesSent`. Rechazar instancia duplicada, pares inesperados, identificadores no exactos o valores no enteros no negativos; el canal activo debe ser positivo. Los enteros se conservan como cadenas decimales mediante BigInt, sin pérdida de precisión.
 
-El bloque de consola entregado por chat no lee cookies ni escribe archivos/storage, no instala herramientas y no se incorpora como colector. Sintaxis y 23 casos VM sintéticos PASS; verificación independiente corrigió dos casos de aceptación indebida (espacios en identificadores y markup anidado en IF_ERRORID), luego revalidó ambos. DOMParser fue simulado en las pruebas: **no hay todavía prueba en Brave, parser XML real ni red del dispositivo**. Si no aparece la solicitud previa adecuada en Resource Timing, se detiene sin consulta ni recarga automática.
+El bloque de consola entregado por chat no lee cookies ni escribe archivos/storage, no instala herramientas y no se incorpora como colector. Sintaxis y 23 casos VM sintéticos PASS; verificación independiente corrigió dos casos de aceptación indebida (espacios en identificadores y markup anidado en IF_ERRORID), luego revalidó ambos. DOMParser fue simulado en las pruebas previas. Posteriormente el operador ejecutó el bloque en Brave con respuesta real y reportó PASS, según la muestra siguiente; el agente no recibió XML crudo ni una traza de red independiente. La regla de detención ante ausencia de solicitud previa en Resource Timing permanece: sin consulta ni recarga automática.
 
-La secuencia siguiente conserva el diseño; los pasos 1 y 2 ya fueron confirmados por el operador:
+La secuencia siguiente conserva el diseño de la consulta ya ejecutada. No autoriza repetirla:
 
 1. Confirmar desde la entrada **ya existente** de Red el método, ruta relativa sin secretos, ubicación de `_type`/`_tag`, tipo de contenido y presencia de requisitos adicionales. No comunicar valores de cookies, cabeceras de autorización ni tokens. Si hay parámetros extra, comunicar solo sus nombres.
 2. Revisar el mínimo esquema sanitizado que vincula AP5 con sus cuatro contadores: etiquetas XML/atributos necesarios, sin identificadores ni valores privados. No buscar todavía la solicitud de clientes desconocida.
@@ -82,7 +82,44 @@ La secuencia siguiente conserva el diseño; los pasos 1 y 2 ya fueron confirmado
 4. Límite previsto: una solicitud, sin bucles, reintentos ni redirects; timeout local de cinco segundos. Verificar HTTP, XML válido y AP5 inequívoco; mostrar solo los cuatro contadores y tiempos UTC/monótonos locales de inicio/fin. No imprimir ni guardar XML completo, cabeceras, tokens ni identificadores. Un HTTP 200 con página de login no cuenta como telemetría.
 5. Contrastar los valores con la vista de estado próxima en el tiempo, sin exigir igualdad mientras avanzan los contadores. Si hay error, autenticación vencida, redirección o esquema inesperado, detenerse sin reintento automático. Un timeout local no demuestra que el servidor no haya atendido la solicitud.
 
-El candidato mínimo es una consulta same-origin de vida corta, no un colector Python/Node con cookies exportadas, un servidor intermediario o acceso remoto al perfil del navegador. No se entrega código ejecutable hasta conocer la solicitud real. Una sola lectura temporizada valida adquisición y esquema, **no** una tasa entre muestras. Cualquier repetición posterior necesita un alcance acotado explícito; el polling continuo sigue excluido.
+Se usó una consulta same-origin de vida corta, no un colector Python/Node con cookies exportadas, un servidor intermediario o acceso remoto al perfil del navegador. Una sola lectura temporizada valida adquisición y esquema en esta ejecución reportada, **no** una tasa entre muestras. Cualquier repetición posterior necesita un alcance acotado explícito; el polling continuo sigue excluido.
+
+## Evidencia real: adquisición puntual cerrada
+
+Procedencia: ejecución manual del bloque en Brave y resumen PASS trasladado por el operador. No se repitió la consulta desde el agente ni se recibieron cookies, cabeceras, XML completo o PCAP. El PASS reporta que el bloque aceptó el estado HTTP y su validación de XML/instancia/campos; no es una auditoría independiente del tráfico ni de efectos del firmware.
+
+| Campo | Valor reportado |
+|---|---|
+| UTC inicio, reloj del host | `2026-12-06T18:52:14.251Z` |
+| UTC fin, reloj del host | `2026-12-06T18:52:14.367Z` |
+| Inicio monotónico de la página | 74906.2 ms |
+| Fin monotónico de la página | 75022 ms |
+| Duración de consulta y lectura del cuerpo | 115.8 ms |
+| HTTP | 200 |
+| Instancia / radio / canal | `DEV.WIFI.AP5` / `DEV.WIFI.RD2` / 52 |
+| TotalPacketsReceived | 4208 |
+| TotalPacketsSent | 2063 |
+| TotalBytesReceived | 953744 |
+| TotalBytesSent | 349436 |
+
+Comprobación aritmética local: `75022 − 74906.2 = 115.8 ms`. La diferencia entre UTC inicio/fin es 116 ms; los relojes/salidas tienen resoluciones distintas y difieren aquí en 0.2 ms. Esto no certifica sincronización UTC ni el reloj del ZTE. Los valores monotónicos son relativos al contexto de esa página, no comparables automáticamente tras una navegación.
+
+Los 115.8 ms corresponden a la transacción HTTP/lectura del cuerpo observada desde Ubuntu; **no son latencia Wi-Fi, RTT de radio, tiempo exacto de actualización de contadores ni un denominador para calcular throughput**. Las lecturas manuales anteriores carecen de tiempos y no se emparejan con esta muestra para calcular tasas. Tampoco se demostró atomicidad/frescura de los contadores del firmware ni tráfico exclusivo del celular.
+
+**Cierre:** adquisición puntual y extracción selectiva completadas con PASS real reportado; semántica detallada de contadores, repetibilidad y serie temporal pendientes. Checkpoint: [EXP-06, cierre puntual](../../odd/checkpoints/exp06-2026-12-06.md).
+
+## Siguiente etapa mínima propuesta: línea base finita (no iniciada)
+
+Pregunta: ¿podemos obtener una secuencia coherente de contadores AP5 y tiempos del host, suficiente para estimar sus incrementos por intervalo sin introducir cambios de enlace?
+
+- **Diseño para revisión:** siete muestras nominales en 0, 10, 20, 30, 40, 50 y 60 segundos. Máximo siete solicitudes, siempre secuenciales, sin solapamiento ni reintentos. Requiere nueva autorización; no hay código ni ejecución de serie.
+- **Control:** misma pestaña/contexto, sesión y montaje; celular conectado y quieto en 5 GHz, sin tráfico provocado, escaneo, reconexiones ni cambios de configuración. Registrar clientes/tráfico conocidos y solicitudes automáticas de la GUI si se observan; no afirmar que el entorno está aislado ni desactivar funciones para conseguirlo.
+- **Registro mínimo:** índice, inicio/fin UTC y monotónicos, duración, HTTP, AP5/RD2/canal y los cuatro contadores. Solo salida sanitizada; nada de cookies, tokens, XML crudo, archivos o storage. Conservar tiempos reales, no sustituirlos por el calendario nominal.
+- **Análisis posterior:** seis intervalos; usar diferencias de contadores y tiempo monotónico real entre puntos representativos de consultas (por ejemplo, sus puntos medios). Conservar también las ventanas inicio/fin: el punto medio es una convención del host, no el instante de medición del firmware. Las magnitudes serán incrementos de contadores por segundo, no tasas PHY, capacidad del enlace ni throughput de aplicación demostrado.
+- **Detención:** ante timeout local de cinco segundos, error HTTP/XML, sesión vencida, cambio de contexto/instancia/radio/canal o contador decreciente. No reparar, reautenticar, inferir wrap/reset, reiniciar ni repetir automáticamente. Un incremento cero es una observación, no un fallo ni prueba de ausencia de tráfico.
+- **Aceptación:** siete muestras válidas en el mismo contexto/canal, tiempos crecientes e intervalos reales positivos, contadores no decrecientes y seis diferencias reconciliadas; documentar faltantes/jitter y actividad concurrente. Una secuencia incompleta se informa como parcial, no se rellena. El resultado demostraría viabilidad de esa línea base, no causalidad, RF ni CSI.
+
+No se inicia polling ni una nueva consulta y no se implementan herramientas en esta etapa de consolidación.
 
 ## Criterio de cierre y decisiones
 
