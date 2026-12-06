@@ -56,6 +56,8 @@ La trayectoria dinámica no invasiva complementa UART/NAND; no cierra sus gates 
 
 ## Próximo paso
 
-Revisar el [informe EXP-04/05](experiments/EXP-04-05-resultados.md) y el [checkpoint de cierre](../odd/checkpoints/exp04-exp05-2026-12-06.md) y los checks del PR #3, que debe conservarse sin merge. Build/UI locales fallaron por dependencias ausentes, no por captura; detalle en el checkpoint. No iniciar nuevas capturas automáticamente.
+PR #3 mergeado por autorización posterior: `ce14a6220c428a969f1351d87cbddc5c5f8ce7ab`, tras CI `47676868726` SUCCESS sobre `cac2f4d`; incluye ahora la suite Python antes de Playwright. Los checkpoints previos conservan sus decisiones históricas, no una prohibición vigente de ese merge. Build/UI locales habían fallado por dependencias ausentes; la CI del merge pasó motor, Python, build e interfaz.
+
+Siguiente etapa autorizada: [EXP-06, inventario GUI](experiments/EXP-06-inventario-gui.md), protocolo preparado y observaciones todavía pendientes de interacción humana. [MediaTek documenta una ruta CSI para MT7916](experiments/MT7916-CSI.md); compatibilidad con la pila ANTEL instalada desconocida. Sin cambios de firmware/configuración/credenciales ni nuevas capturas; G0–G3 siguen abiertos.
 
 Completar metadatos históricos faltantes de EXP-01–03 sigue pendiente, sin modificar originales ni reinterpretar sus gates. La siguiente etapa requiere una pregunta y autorización nuevas.

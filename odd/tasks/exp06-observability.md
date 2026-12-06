@@ -15,8 +15,8 @@ S8. «Avancemos sin sobreingeniería.»
 ## Tasks
 T1 | S1,S6,S8 | bounded worker + parent verification | done | commit cac2f4d2f38be9eb091bd78dc3e90dc5ceb9330f; parent/worker/independent Python32/32+JS37/37 PASS; native approved/acknowledged review-3a3efb3fc15e4eaf, authority burned. Risk: item 5 (CI environment).
 T2 | S1 | parent | done | CI47676868726SUCCESS including Python3.13, motor/build/UI; fresh HEAD cac2f4d MERGEABLE/CLEAN, no reviews/comments/blockers; PR3 MERGED ce14a6220c428a969f1351d87cbddc5c5f8ce7ab.
-T3 | S2,S5,S7 | parent fallback | in_progress | CSI note written locally; structural checks and commit pending. Worker blocked before reads/writes by skill policy; parent owns small understood fallback.
-T4 | S3,S4,S5,S6,S7,S8 | bounded worker + parent | pending | minimal EXP-06 protocol/result template, no invented observations; commit pending.
+T3 | S2,S5,S7 | parent fallback | done | commit c27856c; CSI note readback five links/eight symbols/immutable primary sources PASS; assess passive/reviewDuefalse. Worker blocked before reads/writes by skill policy; parent completed permitted small fallback.
+T4 | S3,S4,S5,S6,S7,S8 | parent fallback | in_progress | minimal EXP-06 protocol/result template and index, no invented observations; commit pending.
 T5 | S3,S4,S5,S6,S7 | parent + human | pending | guided GUI inventory, record only sanitized observations; requires human interaction, no device automation; commit pending.
 
 ## Log

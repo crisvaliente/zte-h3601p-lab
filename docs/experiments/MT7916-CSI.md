@@ -40,4 +40,4 @@ La [ficha oficial ZTE](https://www.zte.com.cn/global/product_index/smart_home_en
 
 ## Próximo paso
 
-Inventariar las superficies de estado que expone el firmware actual mediante EXP-06, cuyo protocolo se prepara por separado. Separar lo visible en la GUI de lo devuelto por sus solicitudes legítimas y de lo inferido. No activar CSI, cargar módulos, probar comandos vendor, cambiar configuración ni cerrar G0–G3 a partir de esta referencia.
+Inventariar las superficies de estado que expone el firmware actual mediante [EXP-06](EXP-06-inventario-gui.md). Separar lo visible en la GUI de lo devuelto por sus solicitudes legítimas y de lo inferido. No activar CSI, cargar módulos, probar comandos vendor, cambiar configuración ni cerrar G0–G3 a partir de esta referencia.
