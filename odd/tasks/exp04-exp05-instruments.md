@@ -1,6 +1,6 @@
 # Instrumentos EXP-04 y EXP-05
 Objetivo: adquisición acotada y análisis reproducible de Syslog; rama `feat/exp04-exp05-instruments`, base `aef17f0cabfa8b661b466f751d8bd7ffc6e97600`.
-Entrega: single-pr (solicitud explícita de un PR al cerrar la sesión), commits por unidad; publicar avances sin validación física. Pruebas: `python3 -m unittest discover -s tests/python -v` y `npm test`.
+Entrega: single-pr #3 (solicitud explícita), commits por unidad; EXP-04/05 validados físicamente y primera etapa cerrada, sin merge. Pruebas: `python3 -m unittest discover -s tests/python -v` y `npm test`.
 
 ## Specs
 S1. «Hacé merge del PR documental y avancemos con la construcción de los instrumentos para EXP-04 y EXP-05.»
@@ -22,7 +22,7 @@ T2 | S1,S2,S4,S5 | worker: análisis offline y marcadores EXP-05, pruebas y docs
 T3 | S2,S3,S5,S6,S7,S8 | parent: validación ZTE EXP-04 y EXP-05 con evidencia; pedir intervención necesaria | done: EXP-04/05 adquisición, análisis y marcadores validados físicamente; comparación observacional PASS; gates originales sin cerrar | originales nunca versionados.
 T4 | S6 | parent: checkpoint repo/Engram y publicar PR listo, sin merge | done | checkpoint commit3deb5fdfd34fc12d3efc272a189e3895d12c8cd4, PR#3 publicado; registro final documental.
 
-T5 | S7,S8,S9 | parent/worker: informe anonimizado, checkpoint de cierre, actualizar PR#3 sin merge | in_progress | commit pendiente; originales privados fuera de Git.
+T5 | S7,S8,S9 | parent/worker: informe anonimizado, checkpoint de cierre, actualizar PR#3 sin merge | done | resultados commit92d472c publicado, CI47618243717 SUCCESS; registro final de entrega documental; originales privados fuera de Git.
 
 ## Log
 L1 — Solicitud original:
@@ -107,3 +107,5 @@ L29 — Solicitud de cierre (verbatim): Excelente trabajo. Consolidá los result
 L30 — T5: unidad documental adicional sobre la misma rama/PR3, sin merge. Informe nuevo+estado actual+índice+checkpoint06-Dic, preservando checkpoint05-Dic histórico. Publicar sólo agregados revisados y límites, no originales ni datos identificables. Se autoriza commit/push/actualizaciónPR por solicitud explícita; código,firmware,motor,gates,CI,dependencias sin cambios. Worker de documentación acotado, parent publicación/verificaciones. Checks suitesPython/JS/build/UI lanzados sin interacción con dispositivo.
 
 L31 — T5 documentación consolidada: informe154líneas,estado/índice y checkpoint06-Dic; privacidad revisada sólo agregados/tiempos relativos,sin PCAP/payload/identificadores. Worker validó4docs/28links y concilió agregados; parent readback5docs/28links,cribado anonimización,no evidencia versionada,diff--checkPASS. Suites cierrePython32/32 yJS37/37exit0; build localexit1 faltaesbuild,UIexit1 faltaplaywright,sin instalación/reintento. CIpublicado exacto pendiente. Assess inicial no concluyente por untracked; candidato staged normalizado assesspassive/non_executable_only/reviewDuefalse,289diffLines. Sin nueva revisión nativa necesaria para esta unidad documental; revisiones originales T1/T2 intactas.
+
+L32 — Entrega T5: commit92d472cfedc5c234d6ad13b1225783df95f88e8a publicado; PR3 OPEN título/cuerpo actualizados con evidencia anonimizada y límites. ghpr edit falló ProjectsClassic obsoleto; recuperación vía RESTPATCH completada, sin repetirpush ni cambiarpermisos. CI Verificar47618243717 SUCCESS sobre92d472c: motor,build/index,UI; anotación Node20actions preexistente no bloqueante. Los fallos locales build/UI por faltaesbuild/playwright permanecen declarados, no se sustituyen por PASS local. Unidad nueva documental291líneas(noacumulado); PR único grande por solicitud explícita, revisión por commits. Se añade registro final checkpoint+tracker sin cambios de comportamiento; CI del HEAD posterior debe comprobarse separadamente en PR. T5outcome entregado, sinmerge; no nuevascapturas al reanudar.
