@@ -58,6 +58,8 @@ La trayectoria dinámica no invasiva complementa UART/NAND; no cierra sus gates 
 
 PR #3 mergeado por autorización posterior: `ce14a6220c428a969f1351d87cbddc5c5f8ce7ab`, tras CI `47676868726` SUCCESS sobre `cac2f4d`; incluye ahora la suite Python antes de Playwright. Los checkpoints previos conservan sus decisiones históricas, no una prohibición vigente de ese merge. Build/UI locales habían fallado por dependencias ausentes; la CI del merge pasó motor, Python, build e interfaz.
 
-Siguiente etapa autorizada: [EXP-06, inventario GUI](experiments/EXP-06-inventario-gui.md), protocolo preparado y observaciones todavía pendientes de interacción humana. [MediaTek documenta una ruta CSI para MT7916](experiments/MT7916-CSI.md); compatibilidad con la pila ANTEL instalada desconocida. Sin cambios de firmware/configuración/credenciales ni nuevas capturas; G0–G3 siguen abiertos.
+[EXP-06, inventario GUI](experiments/EXP-06-inventario-gui.md): el operador reporta XML HTTP 200 de una solicitud legítima WLAN, canales 10/52 y tres lecturas crecientes de paquetes/bytes de AP5. Sin intervalos exactos, no hay tasas; RSSI/SNR/MCS/CSI no encontrados en las respuestas examinadas. El agente verificó solo transcripción/aritmética, no la respuesta original. La prueba HTTP puntual desde el navegador está propuesta, pendiente de método/ruta/esquema exactos; sin exportar cookies ni credenciales ni habilitar polling continuo.
+
+[MediaTek documenta una ruta CSI para MT7916](experiments/MT7916-CSI.md); compatibilidad con la pila ANTEL instalada desconocida. Sin cambios de firmware/configuración/credenciales ni nuevas capturas; G0–G3 siguen abiertos.
 
 Completar metadatos históricos faltantes de EXP-01–03 sigue pendiente, sin modificar originales ni reinterpretar sus gates. La siguiente etapa requiere una pregunta y autorización nuevas.
