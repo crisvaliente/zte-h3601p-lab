@@ -37,7 +37,7 @@ Identificación confirmada por el operador: hardware V9.0.5, firmware V9.0.0P1_A
 
 ### Superficies observadas por el operador
 
-Solicitud legítima identificada por `_type=menuData&_tag=wlan_status_lua.lua`: HTTP 200 y respuesta XML. **Faltan el método, la ruta completa sin secretos, la ubicación de parámetros y el esquema exacto de los campos; este fragmento no es una URL reproducible.**
+Solicitud legítima identificada por `_type=menuData&_tag=wlan_status_lua.lua`: HTTP 200 y respuesta XML. Confirmación posterior del operador: Brave en Ubuntu, GET a `/`, parámetros `_type`, `_tag` y `_` en query. El valor de `_` no se conserva ni se inventa; la consulta puntual reutiliza el valor de una solicitud ya observada dentro del navegador.
 
 | Objeto | Contenido reportado | Límite |
 |---|---|---|
@@ -68,7 +68,13 @@ RSSI, SNR, MCS y CSI no se encontraron en las respuestas examinadas, según el o
 
 Un nombre de campo sin valor útil no prueba disponibilidad de la medición. No convertir AssocRate ni deducir MCS a partir de una tasa sin documentación suficiente. RSSI del cliente sobre el AP y RSSI medido por el AP sobre el cliente son observaciones diferentes.
 
-## Prueba mínima HTTP propuesta (todavía no ejecutada)
+## Prueba mínima HTTP preparada (todavía no ejecutada)
+
+Mapeo confirmado por el operador: `OBJ_WLANCONFIGDRV_ID` contiene instancias de pares consecutivos `ParaName`/`ParaValue`; seleccionar exactamente `_InstID=DEV.WIFI.AP5` y comprobar `WLANViewName=DEV.WIFI.RD2`. Extraer únicamente `ChannelInUsed`, `TotalPacketsReceived`, `TotalPacketsSent`, `TotalBytesReceived` y `TotalBytesSent`. Rechazar instancia duplicada, pares inesperados, identificadores no exactos o valores no enteros no negativos; el canal activo debe ser positivo. Los enteros se conservan como cadenas decimales mediante BigInt, sin pérdida de precisión.
+
+El bloque de consola entregado por chat no lee cookies ni escribe archivos/storage, no instala herramientas y no se incorpora como colector. Sintaxis y 23 casos VM sintéticos PASS; verificación independiente corrigió dos casos de aceptación indebida (espacios en identificadores y markup anidado en IF_ERRORID), luego revalidó ambos. DOMParser fue simulado en las pruebas: **no hay todavía prueba en Brave, parser XML real ni red del dispositivo**. Si no aparece la solicitud previa adecuada en Resource Timing, se detiene sin consulta ni recarga automática.
+
+La secuencia siguiente conserva el diseño; los pasos 1 y 2 ya fueron confirmados por el operador:
 
 1. Confirmar desde la entrada **ya existente** de Red el método, ruta relativa sin secretos, ubicación de `_type`/`_tag`, tipo de contenido y presencia de requisitos adicionales. No comunicar valores de cookies, cabeceras de autorización ni tokens. Si hay parámetros extra, comunicar solo sus nombres.
 2. Revisar el mínimo esquema sanitizado que vincula AP5 con sus cuatro contadores: etiquetas XML/atributos necesarios, sin identificadores ni valores privados. No buscar todavía la solicitud de clientes desconocida.
