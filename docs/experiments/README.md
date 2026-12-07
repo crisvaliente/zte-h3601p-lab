@@ -10,7 +10,7 @@ Los registros EXP-01–03 reconstruyen trabajo entre el 3 y el 5 de diciembre de
 | [EXP-02](EXP-02-transporte-syslog.md) | ¿Llega Syslog remoto por UDP 514? | Configuración de transporte y captura |
 | [EXP-03](EXP-03-contenido-syslog.md) | ¿Qué comportamiento aparece en los mensajes? | Observación de tráfico bajo configuración previa |
 | [EXP-04/05](EXP-04-05-resultados.md) | ¿Funcionan adquisición y correlación temporal acotadas? | Línea base y desconexión/reconexión voluntaria; sin inferencia RF |
-| [EXP-06](EXP-06-inventario-gui.md) | ¿Qué telemetría expone el firmware actual mediante la GUI? | Adquisición HTTP puntual real PASS reportada: AP5/RD2/canal 52 y contadores; serie temporal solo propuesta |
+| [EXP-06](EXP-06-inventario-gui.md) | ¿Qué telemetría expone el firmware actual mediante la GUI? | Adquisición puntual real PASS reportada; serie temporal preparada/revisada, 20/20 pruebas sintéticas PASS, NO ejecutada |
 
 Referencia primaria separada: [CSI para MT7916 en código oficial MediaTek](MT7916-CSI.md). No demuestra compatibilidad del firmware ANTEL.
 

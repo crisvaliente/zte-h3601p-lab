@@ -108,18 +108,22 @@ Los 115.8 ms corresponden a la transacción HTTP/lectura del cuerpo observada de
 
 **Cierre:** adquisición puntual y extracción selectiva completadas con PASS real reportado; semántica detallada de contadores, repetibilidad y serie temporal pendientes. Checkpoint: [EXP-06, cierre puntual](../../odd/checkpoints/exp06-2026-12-06.md).
 
-## Siguiente etapa mínima propuesta: línea base finita (no iniciada)
+## Siguiente etapa preparada: línea base finita (NO ejecutada)
 
 Pregunta: ¿podemos obtener una secuencia coherente de contadores AP5 y tiempos del host, suficiente para estimar sus incrementos por intervalo sin introducir cambios de enlace?
 
-- **Diseño para revisión:** siete muestras nominales en 0, 10, 20, 30, 40, 50 y 60 segundos. Máximo siete solicitudes, siempre secuenciales, sin solapamiento, sin reintentos. Requiere nueva autorización; no hay código ni ejecución de serie.
+- **Diseño para revisión:** siete muestras nominales en 0, 10, 20, 30, 40, 50 y 60 segundos. Máximo siete solicitudes, siempre secuenciales, sin solapamiento, sin reintentos. El operador aprobó el alcance y recibió el bloque de consola; hoy pidió pausar y cerrar, sin ejecutarlo.
 - **Control:** misma pestaña/contexto, sesión y montaje; celular conectado y quieto en 5 GHz, sin tráfico provocado, escaneo, reconexiones ni cambios de configuración. Registrar clientes/tráfico conocidos y solicitudes automáticas de la GUI si se observan; no afirmar que el entorno está aislado ni desactivar funciones para conseguirlo.
 - **Registro mínimo:** índice, inicio/fin UTC y monotónicos, duración, HTTP, AP5/RD2/canal y los cuatro contadores. Solo salida sanitizada; nada de cookies, tokens, XML crudo, archivos o storage. Conservar tiempos reales, no sustituirlos por el calendario nominal.
 - **Análisis posterior:** seis intervalos; usar diferencias de contadores y tiempo monotónico real entre puntos representativos de consultas (por ejemplo, sus puntos medios). Conservar también las ventanas inicio/fin: el punto medio es una convención del host, no el instante de medición del firmware. Las magnitudes serán incrementos de contadores por segundo, no tasas PHY, capacidad del enlace ni throughput de aplicación demostrado.
 - **Detención:** ante timeout local de cinco segundos, error HTTP/XML, sesión vencida, cambio de contexto/instancia/radio/canal o contador decreciente. No reparar, reautenticar, inferir wrap/reset, reiniciar ni repetir automáticamente. Un incremento cero es una observación, no un fallo ni prueba de ausencia de tráfico.
 - **Aceptación:** siete muestras válidas en el mismo contexto/canal, tiempos crecientes e intervalos reales positivos, contadores no decrecientes y seis diferencias reconciliadas; documentar faltantes/jitter y actividad concurrente. Una secuencia incompleta se informa como parcial, no se rellena. El resultado demostraría viabilidad de esa línea base, no causalidad, RF ni CSI.
 
-No se inicia polling ni una nueva consulta y no se implementan herramientas en esta etapa de consolidación.
+Preparación validada antes del cierre: sintaxis y **20/20 pruebas sintéticas PASS**, también ejecutadas por un verificador independiente sin bloqueantes materiales. Se reutilizó la validación XML puntual; la serie agrega programación absoluta, intervalos monotónicos reales, diferencias/tasas y detención ante inconsistencias, pestaña oculta o atraso superior a un segundo. VM/temporizadores/DOMParser simulados: **no equivale a una serie real ni a prueba de radio**. No se modificó el bloque durante este cierre.
+
+Copia íntegra del bloque ya revisado: Engram #3466 (`exp06/browser-series-reviewed-code`), SHA-256 `1f99a11a62a45c068fb652acf7f9dd2c40646f26860e66ca103b4e188f4a1d37`; también disponible en el chat. No depender de archivos temporales ni añadir una herramienta permanente.
+
+La jornada queda cerrada. Próximo paso: ejecutar manualmente una sola vez ese bloque cuando el operador indique retomar, siguiendo el [checkpoint](../../odd/checkpoints/exp06-2026-12-06.md); todavía no hay muestras ni tasas experimentales de la serie. No se inicia polling, una nueva consulta, experimento o implementación durante este cierre.
 
 ## Criterio de cierre y decisiones
 

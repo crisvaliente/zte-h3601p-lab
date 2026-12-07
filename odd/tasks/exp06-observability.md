@@ -1,6 +1,6 @@
 # EXP-06: observability of the existing firmware
 Objective: add Python CI to PR #3, conditionally merge it, document the MediaTek CSI source, and inventory the existing GUI without changing device state.
-Branch: feat/exp06-observability from merged main ce14a62 (CI unit on feat/exp04-exp05-instruments). Delivery: existing single PR #3 merged for CI; EXP-06 documentation local unless publication requested. Forecast: ~200 authored lines; checks: Python unittest, npm test, CI and document readback.
+Branch: feat/exp06-observability from merged main ce14a62 (CI unit on feat/exp04-exp05-instruments). Delivery: PR #3 already merged for CI; EXP-06 branch publication now explicitly authorized after privacy/blocker checks, no PR or merge. Forecast: ~200 authored lines; checks: Python unittest, npm test, CI and document readback.
 
 ## Specs
 S1. «Verificá el HEAD y la CI del PR #3, incorporá la suite Python a CI y, si todo pasa sin bloqueantes, ejecutá el merge.»
@@ -23,6 +23,11 @@ S17. «Ante una estructura inesperada, detenerse.»
 S18. «Consolidá esta evidencia real, cerrá la tarea de adquisición puntual y actualizá el checkpoint.»
 S19. «Proponé la siguiente etapa mínima para convertir esta adquisición puntual en una serie temporal experimental controlada.»
 S20. «No inicies polling ni nuevas consultas automáticamente. No implementes herramientas todavía. G0–G3 permanecen abiertos.»
+S21. «Consolidá el estado actual de EXP-06, diferenciando la adquisición puntual validada sobre hardware real de la serie temporal preparada pero todavía no ejecutada.»
+S22. «Actualizá el checkpoint, Engram y la documentación de continuidad.»
+S23. «Revisá el estado de Git, los commits locales y la evidencia anonimizada. Si no hay bloqueantes ni información sensible, publicá la rama de trabajo sin hacer merge.»
+S24. «Dejá explícitamente identificado el próximo paso: ejecutar la serie temporal de siete muestras, previamente revisada y con 20/20 pruebas sintéticas aprobadas.»
+S25. «Mantené G0–G3 abiertos. No inicies nuevas consultas, experimentos ni implementaciones.»
 
 ## Tasks
 T1 | S1,S6,S8 | bounded worker + parent verification | done | commit cac2f4d2f38be9eb091bd78dc3e90dc5ceb9330f; parent/worker/independent Python32/32+JS37/37 PASS; native approved/acknowledged review-3a3efb3fc15e4eaf, authority burned. Risk: item 5 (CI environment).
@@ -31,6 +36,9 @@ T3 | S2,S5,S7 | parent fallback | done | commit c27856c; CSI note readback five 
 T4 | S3,S4,S5,S6,S7,S8 | parent fallback | done | commit 721c8a6; protocol/result template, index/state cross-links; four-doc/30-link readback + diff --check PASS; assess passive/reviewDuefalse.
 T5 | S3,S4,S5,S6,S7,S9,S14 | parent + human | done | commit 9981600; manual GUI/XML results and three AP5 readings consolidated with provenance; arithmetic/3docs24links/diffcheck PASS; native assess passive/notdue. No original XML independently examined.
 T6 | S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20 | parent + human | done | real operator-run BravePASS consolidated in commit03f59f5 and checkpoint odd/checkpoints/exp06-2026-12-06.md; exact sample/timing and5docs29links PASS. Finite seven-sample series proposed only, no requests/tools started. No raw XML independently examined.
+
+T7 | S10,S11,S12,S13,S14,S24 | parent + independent verifier | done: prepared, NOT executed | seven-sample Brave block delivered previously; RED1/20 then GREEN20/20 syntheticVM+syntax PASS; independent review PASS, no live series. Exact reviewed code preserved in Engram3466, SHA2561f99a11a62a45c068fb652acf7f9dd2c40646f26860e66ca103b4e188f4a1d37; no permanent tool.
+T8 | S21,S22,S23,S24,S25 | parent | in_progress | close continuity/privacy-check and publish branch only, no PR/merge; explicit human pause applies to every device/series action.
 
 ## Log
 L1 — Original request (verbatim):
@@ -66,3 +74,17 @@ L10 — Operator confirmed Brave on Ubuntu, GET /, query _type=menuData&_tag=wla
 L11 — Console snippet prepared only in session temporary files for tests and chat delivery, not installed or committed as a collector. Single fetch from exact allowlisted same-origin prior Resource Timing URL; preserve existing _, use native same-origin credentials, redirect:error/no-store/5s abort, no cookie reads/persistence/retries. Select exact AP5/RD2 and decimal counters, BigInt precision, allowlisted output only. Independent Risk:item2 review found trimming accepted padded IDs and nested IF_ERRORID accepted; both fixed in one correction batch and blocker-specific recheck PASS. Parent and independent node syntax +23syntheticVMcases exit0; mock DOMParser, no real browser/parser/router interaction. Real single execution remains human-blocked. Do not bypass Brave paste protection, reload to generate new requests, copy cookies or auto-retry on STOP.
 L12 — New user instruction (verbatim): «Consolidá esta evidencia real, cerrá la tarea de adquisición puntual y actualizá el checkpoint.» «Proponé la siguiente etapa mínima para convertir esta adquisición puntual en una serie temporal experimental controlada.» «No inicies polling ni nuevas consultas automáticamente. No implementes herramientas todavía. G0–G3 permanecen abiertos.» Human reports real BravePASS: UTC2026-12-06T18:52:14.251Z→18:52:14.367Z, monotonic74906.2→75022ms,115.8ms,HTTP200,DEV.WIFI.AP5/RD2,channel52,RXpackets4208,TXpackets2063,RXbytes953744,TXbytes349436. Raw XML/network trace not received; record as real operator-executed reported evidence, not independent replay.
 L13 — Checkpoint/report preserve sample exactly; local Decimal timing115.8ms and UTC116ms reconciled, five-doc29link+whitespace PASS. Initial structural check failed a literal prose assertion (report said sin solapamiento ni reintentos rather than sin reintentos); wording clarified without weakening the check and rerun PASS. Initial shell lacked errexit and still made local03f59f5 after that check failure; no publication; final check used set-e. No source behavior changes, so runtime suites not repeated and no meaningfulRED; no browser/device query/capture/polling/tool implemented. T6 closes acquisition, not gates. Next-stage proposal: seven nominal samples every10s over60s, sequential/max7/no retries, actual host windows and six counter deltas, stableAP5/RD2/channel52, stop errors/decrease/context change; needs fresh approval, no runnable authorized device work.
+L14 — Subsequent human approval (verbatim): «Aprobamos la línea base de siete muestras durante 60 segundos.» «Reutilizá el código de adquisición puntual ya validado, manteniendo sus controles y restricciones.» «Registrá por muestra los tiempos UTC y monotónicos, duración HTTP, canal y cuatro contadores de AP5.» «Calculá los incrementos y tasas de paquetes/s y bytes/s utilizando los intervalos monotónicos reales.» «Sin solicitudes solapadas, reintentos ni modificaciones del dispositivo. Detener ante cualquier inconsistencia.» «Prepará el bloque para ejecución manual en Brave. No agregues dependencias ni herramientas permanentes.» «Conservá G0–G3 abiertos y no atribuyas las variaciones observadas a fenómenos RF.» Block prepared in temporary files and delivered in chat, preserving one-shot parser. RED one-shotcopy1/20pass exit1; adapted GREEN20/20pass+syntax exit0; independent verifier mxc7vln0-8-5bbp samechecksPASS/no materialblockers. Synthetic timers/DOMParser only, no live browser/network series. Guards include max7sequential, fixed0..60s schedule, no catchup if>1slate, visible/same context, channel52, nondecreasing/safe deltas, partialSTOP allowlisted, no persistence/retries. Exact block preserved in Engram3466, not dependent on temporary-file survival.
+L15 — Session-close request (verbatim):
+Cerramos la sesión de trabajo del laboratorio ZTE por hoy.
+
+1. Consolidá el estado actual de EXP-06, diferenciando la adquisición puntual validada sobre hardware real de la serie temporal preparada pero todavía no ejecutada.
+2. Actualizá el checkpoint, Engram y la documentación de continuidad.
+3. Revisá el estado de Git, los commits locales y la evidencia anonimizada. Si no hay bloqueantes ni información sensible, publicá la rama de trabajo sin hacer merge.
+4. Dejá explícitamente identificado el próximo paso: ejecutar la serie temporal de siete muestras, previamente revisada y con 20/20 pruebas sintéticas aprobadas.
+
+Mantené G0–G3 abiertos. No inicies nuevas consultas, experimentos ni implementaciones.
+
+Entregame un resumen breve del cierre, estado del repositorio, pendientes y punto exacto de reanudación.
+
+No ampliemos el alcance. Cerramos la jornada.
