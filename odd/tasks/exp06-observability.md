@@ -38,7 +38,7 @@ T5 | S3,S4,S5,S6,S7,S9,S14 | parent + human | done | commit 9981600; manual GUI/
 T6 | S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20 | parent + human | done | real operator-run BravePASS consolidated in commit03f59f5 and checkpoint odd/checkpoints/exp06-2026-12-06.md; exact sample/timing and5docs29links PASS. Finite seven-sample series proposed only, no requests/tools started. No raw XML independently examined.
 
 T7 | S10,S11,S12,S13,S14,S24 | parent + independent verifier | done: prepared, NOT executed | seven-sample Brave block delivered previously; RED1/20 then GREEN20/20 syntheticVM+syntax PASS; independent review PASS, no live series. Exact reviewed code preserved in Engram3466, SHA2561f99a11a62a45c068fb652acf7f9dd2c40646f26860e66ca103b4e188f4a1d37; no permanent tool.
-T8 | S21,S22,S23,S24,S25 | parent | in_progress | close continuity/privacy-check and publish branch only, no PR/merge; explicit human pause applies to every device/series action.
+T8 | S21,S22,S23,S24,S25 | parent | done | closure8d0770c published to origin/feat/exp06-observability, no PR/merge; final bookkeeping follows on same branch. Five-doc30link/whitespace and added-line privacy scan PASS; exact series preserved in Engram3466. Explicit human pause applies to every device/series action.
 
 ## Log
 L1 — Original request (verbatim):
@@ -88,3 +88,4 @@ Mantené G0–G3 abiertos. No inicies nuevas consultas, experimentos ni implemen
 Entregame un resumen breve del cierre, estado del repositorio, pendientes y punto exacto de reanudación.
 
 No ampliemos el alcance. Cerramos la jornada.
+L16 — Closure8d0770c records actual pointPASS vs prepared/unexecuted20/20series. Privacy exploration covered named changed documents with read-only spotchecks (not formal certification of exact diff); parent scanned entire added-line delta for MAC/Bearer/JWT/private-key/home-path literals, no flags. No blocker or actual credential/cookie/token/SSID/serial found. Exact reviewed snippet preserved in Engram3466 with SHA256, no dependency on /tmp or permanentcollector. Five-doc30links+whitespace PASS, native full documented branch range fromce14a62 passive/non_executable_only/reviewDuefalse(reasonalready_reviewed), no new review started. Runtime suites/series not rerun at closure (docs-only, userexplicitstop). Push -u origin feat/exp06-observability succeeded, new branch, upstream set; no PR/merge. Final delivery SHA and clean/synchronized readback go to final Engram summary; final bookkeeping commit on same branch does not change experiments. All device work paused; nextstep human manual seven-sample block when explicitly resuming.
