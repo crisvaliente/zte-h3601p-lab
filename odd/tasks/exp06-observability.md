@@ -2,6 +2,8 @@
 Objective: add Python CI to PR #3, conditionally merge it, document the MediaTek CSI source, and inventory the existing GUI without changing device state.
 Branch: feat/exp06-observability from merged main ce14a62 (CI unit on feat/exp04-exp05-instruments). Delivery: PR #3 already merged for CI; EXP-06 branch publication now explicitly authorized after privacy/blocker checks, no PR or merge. Forecast: ~200 authored lines; checks: Python unittest, npm test, CI and document readback.
 
+> Historical tracker through the December 6 closure: its pause/delivery notes are not current authorization. See the [December 11 checkpoint](../checkpoints/exp06-2026-12-11.md) for the subsequent real series and separate STOP/PASS results. The user later authorized commit, push and PR creation, explicitly without merge.
+
 ## Specs
 S1. «Verificá el HEAD y la CI del PR #3, incorporá la suite Python a CI y, si todo pasa sin bloqueantes, ejecutá el merge.»
 S2. «Documentá el hallazgo de CSI para MT7916 utilizando el código fuente oficial de MediaTek como referencia primaria.»

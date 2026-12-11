@@ -1,6 +1,6 @@
 # EXP-06: inventario de observabilidad del firmware actual
 
-**Estado: adquisición puntual real PASS en Brave, reportada por el operador; tarea cerrada.** Se obtuvo una muestra temporizada de AP5/RD2/canal 52 y sus cuatro contadores. No hay todavía una serie temporal ni tasas medidas. Sin cambios de firmware, configuración ni credenciales. G0–G3 permanecen abiertos.
+**Estado al 11 de diciembre de 2026: serie finita real PASS reportada por el operador en Brave.** Siete muestras de AP5/RD2/canal 52 y seis intervalos permiten calcular incrementos de contadores por segundo del host. Un intento anterior quedó parcial por cambio de visibilidad y se conserva separado. Sin cambios de firmware, configuración ni credenciales; sin colector permanente. G0–G3 permanecen abiertos. Ver [checkpoint vigente](../../odd/checkpoints/exp06-2026-12-11.md).
 
 ## Pregunta y alcance
 
@@ -63,7 +63,7 @@ RSSI, SNR, MCS y CSI no se encontraron en las respuestas examinadas, según el o
 
 - **Observado y reportado por el operador:** versiones, modo, XML/objetos, canales y lecturas anteriores. No sustituye una respuesta original examinada independientemente.
 - **Verificado localmente:** diferencias aritméticas de las lecturas suministradas, no el origen HTTP ni la semántica de campos.
-- **Hipótesis:** los contadores podrían permitir medir actividad por AP si se confirman alcance, unidades, continuidad y tiempos. La reutilización puntual de sesión ya fue ejecutada con PASS reportado; su repetibilidad en una serie todavía no está demostrada.
+- **Hipótesis:** los contadores podrían permitir medir actividad por AP si se confirman alcance, unidades, continuidad y tiempos. La reutilización puntual y una serie finita ya tienen PASS reportado; esto no establece repetibilidad general ni semántica detallada de los contadores.
 - **Documentado por el fabricante:** la ruta CSI del código MediaTek sigue siendo evidencia externa separada; no se encontró una API CSI ANTEL ni se demostró compatibilidad.
 
 Un nombre de campo sin valor útil no prueba disponibilidad de la medición. No convertir AssocRate ni deducir MCS a partir de una tasa sin documentación suficiente. RSSI del cliente sobre el AP y RSSI medido por el AP sobre el cliente son observaciones diferentes.
@@ -106,13 +106,13 @@ Comprobación aritmética local: `75022 − 74906.2 = 115.8 ms`. La diferencia e
 
 Los 115.8 ms corresponden a la transacción HTTP/lectura del cuerpo observada desde Ubuntu; **no son latencia Wi-Fi, RTT de radio, tiempo exacto de actualización de contadores ni un denominador para calcular throughput**. Las lecturas manuales anteriores carecen de tiempos y no se emparejan con esta muestra para calcular tasas. Tampoco se demostró atomicidad/frescura de los contadores del firmware ni tráfico exclusivo del celular.
 
-**Cierre:** adquisición puntual y extracción selectiva completadas con PASS real reportado; semántica detallada de contadores, repetibilidad y serie temporal pendientes. Checkpoint: [EXP-06, cierre puntual](../../odd/checkpoints/exp06-2026-12-06.md).
+**Cierre histórico del 6 de diciembre:** adquisición puntual y extracción selectiva completadas con PASS real reportado; entonces quedaban pendientes semántica detallada, repetibilidad y serie temporal. Se conserva sin combinar esta muestra con la serie posterior. Checkpoint histórico: [EXP-06, cierre puntual](../../odd/checkpoints/exp06-2026-12-06.md).
 
-## Siguiente etapa preparada: línea base finita (NO ejecutada)
+## Línea base finita: diseño histórico y ejecución del 11 de diciembre
 
 Pregunta: ¿podemos obtener una secuencia coherente de contadores AP5 y tiempos del host, suficiente para estimar sus incrementos por intervalo sin introducir cambios de enlace?
 
-- **Diseño para revisión:** siete muestras nominales en 0, 10, 20, 30, 40, 50 y 60 segundos. Máximo siete solicitudes, siempre secuenciales, sin solapamiento, sin reintentos. El operador aprobó el alcance y recibió el bloque de consola; hoy pidió pausar y cerrar, sin ejecutarlo.
+- **Diseño para revisión:** siete muestras nominales en 0, 10, 20, 30, 40, 50 y 60 segundos. Máximo siete solicitudes, siempre secuenciales, sin solapamiento, sin reintentos. El operador aprobó el alcance y recibió el bloque de consola; el 6 de diciembre pausó sin ejecutarlo. La ejecución real posterior se documenta abajo.
 - **Control:** misma pestaña/contexto, sesión y montaje; celular conectado y quieto en 5 GHz, sin tráfico provocado, escaneo, reconexiones ni cambios de configuración. Registrar clientes/tráfico conocidos y solicitudes automáticas de la GUI si se observan; no afirmar que el entorno está aislado ni desactivar funciones para conseguirlo.
 - **Registro mínimo:** índice, inicio/fin UTC y monotónicos, duración, HTTP, AP5/RD2/canal y los cuatro contadores. Solo salida sanitizada; nada de cookies, tokens, XML crudo, archivos o storage. Conservar tiempos reales, no sustituirlos por el calendario nominal.
 - **Análisis posterior:** seis intervalos; usar diferencias de contadores y tiempo monotónico real entre puntos representativos de consultas (por ejemplo, sus puntos medios). Conservar también las ventanas inicio/fin: el punto medio es una convención del host, no el instante de medición del firmware. Las magnitudes serán incrementos de contadores por segundo, no tasas PHY, capacidad del enlace ni throughput de aplicación demostrado.
@@ -123,7 +123,24 @@ Preparación validada antes del cierre: sintaxis y **20/20 pruebas sintéticas P
 
 Copia íntegra del bloque ya revisado: Engram #3466 (`exp06/browser-series-reviewed-code`), SHA-256 `1f99a11a62a45c068fb652acf7f9dd2c40646f26860e66ca103b4e188f4a1d37`; también disponible en el chat. No depender de archivos temporales ni añadir una herramienta permanente.
 
-La jornada queda cerrada. Próximo paso: ejecutar manualmente una sola vez ese bloque cuando el operador indique retomar, siguiendo el [checkpoint](../../odd/checkpoints/exp06-2026-12-06.md); todavía no hay muestras ni tasas experimentales de la serie. No se inicia polling, una nueva consulta, experimento o implementación durante este cierre.
+### Resultado real consolidado del 11 de diciembre
+
+El operador ejecutó el bloque revisado sin cambios (#3466). El primer intento dio **STOP por cambio de visibilidad**, confirmado por el humano al cambiar de pestaña/ventana: cuatro intentos, cuatro muestras aceptadas y tres intervalos, entre `2026-12-11T15:50:01.605Z` y `2026-12-11T15:50:31.722Z`. Reconciliación local: 12 diferencias y 12 tasas, span entre puntos medios de 29.99925 s; incrementos RX/TX de 82/53 paquetes y 4990/4597 bytes. Es evidencia **parcial**, no se completa ni se mezcla con la serie PASS.
+
+Tras autorización humana separada para **una nueva ejecución manual** con pestaña visible, el segundo intento dio **PASS: siete intentos, siete muestras y seis intervalos**, todos HTTP 200, AP5/RD2/canal 52. Ventana UTC: `2026-12-11T15:52:58.938Z` → `2026-12-11T15:53:59.055Z`. Span entre puntos medios: 60.00010000000149 s.
+
+| Contador | Incremento total | Tasa media ponderada por tiempo (por segundo) |
+|---|---:|---:|
+| RX paquetes | 151 | 2.5166624722291506 |
+| TX paquetes | 93 | 1.5499974166709338 |
+| RX bytes | 8840 | 147.33308777818337 |
+| TX bytes | 7998 | 133.2997778337003 |
+
+El [checkpoint vigente del 11 de diciembre](../../odd/checkpoints/exp06-2026-12-11.md) conserva las siete ventanas UTC/monotónicas, contadores y seis diferencias para reconstrucción. Fuente: JSON real trasladado por el operador desde Brave, no XML crudo ni captura de red independiente. Reconciliación local independiente: siete duraciones/puntos medios/programación sin solapamiento, seis intervalos, 24 diferencias y 24 tasas reportadas; no valida el origen HTTP ni la semántica del firmware. Resultados referenciados en Engram #3483; bloque aprobado #3466 intacto.
+
+Estas tasas describen incrementos de contadores por tiempo del host: **no son throughput de aplicación, tasa PHY, RF ni CSI**, ni tráfico exclusivo del celular. El punto medio no establece atomicidad/frescura del firmware. La diferencia respecto de contadores del 6 de diciembre no identifica una causa de reset. Se reportó recuperación del problema DHCP del celular con una concesión observada; no se conservan identificadores ni screenshots.
+
+La consolidación queda cerrada sin consultas nuevas ni repetición automática. Próximo paso únicamente: definir una pregunta futura y obtener autorización explícita antes de actuar; no se propone aquí un nuevo experimento.
 
 ## Criterio de cierre y decisiones
 
